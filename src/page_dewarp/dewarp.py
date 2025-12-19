@@ -7,6 +7,8 @@ This module provides:
   rectified, thresholded output using a cubic parameterization of the page.
 """
 
+from pathlib import Path
+
 import numpy as np
 from cv2 import (
     ADAPTIVE_THRESH_MEAN_C,
@@ -57,6 +59,7 @@ class RemappedImage:
     def __init__(
         self,
         name: str,
+        path: Path,
         img: np.ndarray,
         small: np.ndarray,
         page_dims: list | np.ndarray,
@@ -67,6 +70,7 @@ class RemappedImage:
 
         Args:
             name: A string name or identifier for the output file.
+            path: The output directory for saving the image.
             img: The original, full-resolution image as a NumPy array.
             small: A downsampled version of `img` for debugging or display.
             page_dims: A (width, height) tuple or array specifying the
@@ -140,7 +144,7 @@ class RemappedImage:
 
         self.threshfile = name + "_thresh.png"
         pil_image.save(
-            self.threshfile,
+            f"{path}/{self.threshfile}",
             dpi=(config.OUTPUT_DPI, config.OUTPUT_DPI),
         )
 

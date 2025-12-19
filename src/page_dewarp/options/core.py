@@ -53,6 +53,7 @@ class Config(Struct):
         ADAPTIVE_WINSZ (int): Window size for adaptive thresholding.
         OUTPUT_ZOOM (float): Zoom factor for output relative to original image.
         OUTPUT_DPI (int): Stated DPI of output PNG (does not affect appearance).
+        OUTPUT_DIR (str): Output directory for result image.
         REMAP_DECIMATE (int): Downscaling factor for remapping images.
         NO_BINARY (int): Disable output conversion to binary thresholded image.
         SHEAR_COST (float): Penalty against camera tilt (shear distortion).
@@ -272,6 +273,8 @@ class Config(Struct):
     """
     OUTPUT_DPI: desc(int, "Just affects stated DPI of PNG, not appearance") = 300
     """Just affects stated DPI of PNG, not appearance."""
+    OUTPUT_DIR: desc(str | None, "Output directory for result image") = None
+    """Output directory for result image. Defaults to current image directory"""
     REMAP_DECIMATE: desc(int, "Downscaling factor for remapping image") = 16
     """Downscaling factor for remapping image."""
     NO_BINARY: desc(int, "Disable output conversion to binary thresholded image") = 0

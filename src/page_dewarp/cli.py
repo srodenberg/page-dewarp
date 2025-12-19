@@ -164,6 +164,7 @@ class ArgParser(argparse.ArgumentParser):
         self.add_default_argument(["-f", "--focal-length"])
         self.add_default_argument(["-z", "--output-zoom"])
         self.add_default_argument(["-dpi", "--output-dpi"])
+        self.add_default_argument(["-out", "--output-dir"], "OUTPUT_DIR")
         self.add_default_argument(["-nb", "--no-binary"], "NO_BINARY")
         self.add_default_argument(["-sh", "--shear-cost"], "SHEAR_COST")
         self.add_default_argument(["-mc", "--max-corrections"], "MAX_CORR")

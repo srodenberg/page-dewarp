@@ -146,6 +146,7 @@ class WarpedImage:
         """
         remap = RemappedImage(
             self.stem,
+            self.cwd,
             self.cv2_img,
             self.small,
             page_dims,
@@ -191,6 +192,15 @@ class WarpedImage:
     def basename(self) -> str:
         """Return the filename (with extension) of the loaded image."""
         return self.file_path.name
+
+    @property
+    def cwd(self) -> Path:
+        """Return the current working directory."""
+        return (
+            Path(self.config.OUTPUT_DIR)
+            if self.config.OUTPUT_DIR
+            else self.file_path.cwd()
+        )
 
     @property
     def stem(self) -> str:
